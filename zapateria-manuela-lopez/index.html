@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://samuelacuna12.github.io/propuestas-comerciales/zapateria-manuela-lopez/assets/monaco.jpg">
   <title>Manuela López · Propuesta de financiación</title>
   <link rel="stylesheet" href="proposal.css">
-  <link rel="stylesheet" href="historico.css">
-  <script src="proposal.js" defer></script>
+  <link rel="stylesheet" href="historico.css?v=20261201">
+  <script src="proposal.js?v=20261201" defer></script>
   <script src="historico.js" defer></script>
 </head>
 <body>
@@ -77,30 +77,67 @@
         </section>
 
         <section class="history-method" aria-labelledby="history-method-title">
-          <div><h2 id="history-method-title">Cómo se calculó.</h2><p>El subtotal de Hoko y Logi se estimó con sus liquidaciones y el control de caja de la bodega. El negocio suministró los resultados mensuales de WhatsApp y distribución.</p></div>
+          <div><h2 id="history-method-title">Del recaudo al margen.</h2><p>Primero se descuentan los costos de Hoko y Logi. A ese subtotal se suma el resultado de WhatsApp y distribución informado por el negocio.</p></div>
           <div>
             <dl class="history-reconciliation">
-              <div><dt>Ingresos después de logística y devoluciones</dt><dd>$144.968.523</dd></div>
-              <div><dt>Producto a $60.000 por par</dt><dd>−$86.100.000</dd></div>
-              <div><dt>Gastos del Excel asignados a ambos canales</dt><dd>−$8.952.031</dd></div>
-              <div><dt>Margen estimado de Hoko y Logi</dt><dd data-history-value="subtotal">$49.916.492</dd></div>
-              <div><dt>Resultado informado de WhatsApp y distribución</dt><dd data-history-value="whatsappDistribution">$57.619.066</dd></div>
+              <div><dt>Hoko y Logi después de logística y devoluciones</dt><dd>$144.968.523</dd></div>
+              <div><dt>Costo de 1.435 pares a $60.000</dt><dd>−$86.100.000</dd></div>
+              <div><dt>Gastos de venta en línea asignados a Hoko y Logi</dt><dd>−$8.952.031</dd></div>
+              <div class="history-reconciliation-subtotal"><dt>Subtotal estimado de Hoko y Logi</dt><dd data-history-value="subtotal">$49.916.492</dd></div>
+              <div><dt>Más el resultado informado de WhatsApp y distribución</dt><dd>+<span data-history-value="whatsappDistribution">$57.619.066</span></dd></div>
               <div><dt>Margen total consolidado</dt><dd data-history-value="total">$107.535.558</dd></div>
             </dl>
-            <p class="fine">Se estimaron 349 pares de Hoko y un par por cada uno de los 1.086 pedidos entregados de Logi. Los fletes de Logi de julio a septiembre se estimaron según el promedio histórico y las guías finalizadas.</p>
-            <p class="fine">Los gastos de venta en línea se prorratearon entre Hoko, Logi y la página directa. Quedan pendientes de conciliar los pagos de tarjetas, los gastos compartidos sin asignación y los impuestos. Noviembre se muestra antes de la pauta y otros gastos de ese mes.</p>
+            <details class="history-method-notes">
+              <summary>Supuestos del cálculo histórico</summary>
+              <p class="fine">Se estimaron 349 pares de Hoko y un par por cada uno de los 1.086 pedidos entregados de Logi. Los fletes de Logi de julio a septiembre se estimaron con el promedio histórico de las guías finalizadas.</p>
+              <p class="fine">Los gastos de venta en línea se prorratearon entre Hoko, Logi y la página directa. Quedan pendientes de conciliar los pagos de tarjeta, los gastos compartidos y los impuestos. Noviembre se muestra antes de la pauta y otros gastos de ese mes.</p>
+            </details>
           </div>
         </section>
-        <section class="history-coverage" aria-labelledby="history-coverage-title">
-          <h2 id="history-coverage-title">WhatsApp y distribución.</h2>
-          <div class="history-coverage-grid">
+
+        <section class="history-growth" id="proyeccion-3500" aria-labelledby="growth-title">
+          <header class="growth-heading">
             <div>
-              <h3>Resultado conjunto</h3>
-              <p>Los importes mensuales informados reúnen ambos canales. Se agregan en una sola columna al margen de Hoko y Logi.</p>
+              <p class="eyebrow">PROYECCIÓN A SEIS MESES</p>
+              <h2 id="growth-title">Escalar hasta<br>3.500 ventas.</h2>
+            </div>
+            <p>Con <strong data-growth-value="capital">$200.000.000</strong> de capital inicial para pauta, producción e innovación, la meta es pasar de <strong data-growth-value="firstSales">900</strong> ventas cobradas en el mes uno a <strong data-growth-value="lastSales">3.500</strong> en el sexto. Eso supone un crecimiento de <strong data-growth-value="growthPercent">288,9 %</strong> dentro de la proyección.</p>
+          </header>
+
+          <dl class="history-facts growth-kpis">
+            <div><dt>Ventas cobradas en el mes 6</dt><dd data-growth-value="lastSales">3.500</dd></div>
+            <div><dt>Ingresos por ventas en el mes 6</dt><dd data-growth-value="lastRevenue">$524.650.000</dd></div>
+            <div><dt>Ingresos proyectados en seis meses</dt><dd data-growth-value="totalRevenue">$1.956.195.000</dd></div>
+          </dl>
+
+          <figure class="growth-figure">
+            <figcaption>Ventas cobradas por mes</figcaption>
+            <div class="growth-chart" data-growth-chart aria-hidden="true"></div>
+          </figure>
+
+          <p class="scroll-hint">Desliza la tabla para ver todos los valores →</p>
+          <div class="history-table-scroll" role="region" aria-label="Detalle mensual de la proyección" tabindex="0">
+            <table class="history-table growth-table" aria-describedby="growth-assumptions">
+              <thead><tr><th scope="col">Mes</th><th scope="col">Pedidos despachados</th><th scope="col">Ventas cobradas</th><th scope="col">Ingresos por ventas</th><th scope="col">Costos directos</th><th scope="col">Margen directo</th></tr></thead>
+              <tbody data-growth-rows></tbody>
+              <tfoot><tr data-growth-total-row></tr></tfoot>
+            </table>
+          </div>
+          <p class="fine" id="growth-assumptions">Precio de $149.900 por venta cobrada y 10% de devoluciones. Cada despacho cuesta $60.000 de producto, $23.000 de envío y $30.000 de adquisición. Los despachos se redondean hacia arriba para alcanzar la meta de ventas cobradas.</p>
+
+          <div class="growth-cash">
+            <div>
+              <h3>Reinvertir el recaudo</h3>
+              <p>En el sexto mes, los costos directos llegarían a <strong data-growth-value="lastDirectCost">$439.457.000</strong>, equivalentes a <strong data-growth-value="capitalTurns">2,20×</strong> el capital inicial. Llegar a la meta exige reinvertir a medida que se cobran las ventas y coordinar la reposición con los plazos de recaudo.</p>
             </div>
             <div>
-              <h3>Cobros mayoristas</h3>
-              <p>El Excel de bodega registra <strong>$143.490.700</strong> en entradas etiquetadas como clientes y cobros mayoristas entre mayo y octubre de 2026. Esas entradas son una referencia de caja. El consolidado usa el resultado mensual informado.</p>
+              <dl class="history-reconciliation growth-reconciliation">
+                <div><dt>Margen directo del semestre</dt><dd data-growth-value="totalMargin">$317.469.000</dd></div>
+                <div><dt>Intereses del semestre</dt><dd>−<span data-growth-value="interest">$48.000.000</span></dd></div>
+                <div><dt>Reserva para devolver el capital</dt><dd>−<span data-growth-value="principal">$200.000.000</span></dd></div>
+                <div><dt>Excedente antes de otros gastos</dt><dd data-growth-value="planBalance">$69.469.000</dd></div>
+              </dl>
+              <p class="fine">El excedente está sujeto a gastos fijos, impuestos y fletes de regreso adicionales. La caja disponible también depende del momento de cada cobro y desembolso.</p>
             </div>
           </div>
         </section>
