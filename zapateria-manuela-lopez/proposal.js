@@ -82,7 +82,39 @@ const Proposal = (() => {
     set('need-rotation', `${decimal.format(r.orders * (60000 + 23000 + input.cpa) / capital)}×`);
   }
 
+  function initViews() {
+    const views = document.querySelector('.proposal-views');
+    const links = views.querySelectorAll('[data-proposal-view]');
+    const panels = document.querySelectorAll('[data-proposal-panel]');
+    let current = 'historico';
+
+    function sync() {
+      const fragment = window.location.hash.slice(1);
+      const target = document.getElementById(fragment);
+      const panel = target?.closest('[data-proposal-panel]');
+      const next = panel?.id ?? (fragment ? current : 'historico');
+      const changed = next !== current;
+
+      current = next;
+      panels.forEach(element => { element.hidden = element.id !== current; });
+      links.forEach(link => {
+        if (link.dataset.proposalView === current) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+
+      return { changed, target: target === panel ? views : target };
+    }
+
+    const initial = sync();
+    if (initial.target) requestAnimationFrame(() => initial.target.scrollIntoView({ behavior: 'instant' }));
+    window.addEventListener('hashchange', () => {
+      const { changed, target } = sync();
+      if (changed || target === views) target?.scrollIntoView({ behavior: 'instant' });
+    });
+  }
+
   function init() {
+    initViews();
     document.querySelectorAll('[data-cpa]').forEach(button => button.addEventListener('click', () => renderScenario(Number(button.dataset.cpa))));
     const form = document.getElementById('model-form');
     form.addEventListener('input', renderModel);

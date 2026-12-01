@@ -11,17 +11,104 @@
   <meta property="og:image" content="https://samuelacuna12.github.io/propuestas-comerciales/zapateria-manuela-lopez/assets/monaco.jpg">
   <title>Manuela López · Propuesta de financiación</title>
   <link rel="stylesheet" href="proposal.css">
+  <link rel="stylesheet" href="historico.css">
   <script src="proposal.js" defer></script>
+  <script src="historico.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Ir al contenido</a>
   <div class="announcement"><span>PROPUESTA DE FINANCIACIÓN PRIVADA</span><span>NOVIEMBRE 2026 · PESOS COLOMBIANOS</span></div>
   <header class="header">
-    <a class="brand" href="#inicio" aria-label="Manuela López, inicio de la propuesta">Manuela López<small>ZAPATERÍA</small></a>
+    <a class="brand" href="#historico" aria-label="Manuela López, inicio de la propuesta">Manuela López<small>ZAPATERÍA</small></a>
     <nav aria-label="Secciones de la propuesta"><a href="#inversion">La inversión</a><a href="#escenarios">Los números</a><a href="#pagos">Plan de pago</a></nav>
     <button class="print-button" type="button" id="print">Imprimir propuesta ↗</button>
   </header>
+  <nav class="proposal-views" aria-label="Vistas de la propuesta">
+    <a href="#historico" data-proposal-view="historico" aria-current="page">Resultados históricos</a>
+    <a href="#propuesta" data-proposal-view="propuesta">Propuesta de inversión <span aria-hidden="true">↗</span></a>
+  </nav>
   <main id="contenido">
+    <div id="historico" class="history-panel" data-proposal-panel data-history>
+      <div class="wrap history-content">
+        <section class="history-hero" aria-labelledby="history-title">
+          <div class="history-intro">
+            <p class="eyebrow">RESULTADOS COMERCIALES · COP</p>
+            <h1 id="history-title">Margen del<br>negocio.</h1>
+            <p><strong>Margen consolidado de los cuatro canales</strong></p>
+            <p class="history-main-value" data-business-margin>≈ $107,5 millones</p>
+          </div>
+          <figure class="history-figure" aria-describedby="history-chart-note">
+            <div class="history-chart-header"><figcaption>Margen mensual consolidado</figcaption><span>COP</span></div>
+            <div class="history-plot" data-history-chart aria-hidden="true"></div>
+            <p id="history-chart-note">Julio de 2025 a noviembre de 2026. La línea marca $0.</p>
+          </figure>
+        </section>
+
+        <dl class="history-facts">
+          <div><dt>Margen Hoko</dt><dd data-history-value="hoko">$25.192.606</dd></div>
+          <div><dt>Margen Logi</dt><dd data-history-value="logi">$24.723.886</dd></div>
+          <div>
+            <dt>Ventas por WhatsApp y distribución</dt>
+            <dd><span data-history-value="whatsappDistribution">$57.619.066</span><small class="history-fact-note">Aporte informado · <strong data-business-uplift>+115,4 %</strong> sobre Hoko y Logi</small></dd>
+          </div>
+          <div class="history-fact-total"><dt>Margen total consolidado</dt><dd data-history-value="total">$107.535.558</dd></div>
+        </dl>
+
+        <section class="history-detail" aria-labelledby="history-detail-title">
+          <div class="history-section-header">
+            <div><h2 id="history-detail-title">Mes a mes.</h2><p>Subtotales de Hoko y Logi, resultados informados de WhatsApp y distribución y margen consolidado, en pesos colombianos.</p></div>
+            <label class="history-filter" for="history-period">Periodo
+              <select id="history-period" data-history-period>
+                <option value="todos">Todo el periodo</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+              </select>
+            </label>
+          </div>
+          <noscript><p>Activa JavaScript para consultar el detalle mensual.</p></noscript>
+          <div class="history-table-scroll" role="region" aria-labelledby="history-detail-title" tabindex="0">
+            <table class="history-table" aria-describedby="history-table-note">
+              <thead><tr><th scope="col">Mes del pedido</th><th scope="col">Hoko</th><th scope="col">Logi</th><th scope="col">Gasto Excel incluido</th><th scope="col">Subtotal Hoko y Logi</th><th scope="col">WhatsApp y distribución</th><th scope="col">Margen consolidado</th></tr></thead>
+              <tbody data-history-rows></tbody>
+              <tfoot><tr data-history-total-row></tr></tfoot>
+            </table>
+          </div>
+          <p class="fine" id="history-table-note">El guion indica que el canal carece de un monto registrado ese mes. Junio de 2026 tiene $0 informados para WhatsApp y distribución. El Excel cubre mayo a octubre de 2026. Diciembre de 2026 tiene $746.619 liquidados en Logi con el mes de origen por confirmar.</p>
+        </section>
+
+        <section class="history-method" aria-labelledby="history-method-title">
+          <div><h2 id="history-method-title">Cómo se calculó.</h2><p>El subtotal de Hoko y Logi se estimó con sus liquidaciones y el control de caja de la bodega. El negocio suministró los resultados mensuales de WhatsApp y distribución.</p></div>
+          <div>
+            <dl class="history-reconciliation">
+              <div><dt>Ingresos después de logística y devoluciones</dt><dd>$144.968.523</dd></div>
+              <div><dt>Producto a $60.000 por par</dt><dd>−$86.100.000</dd></div>
+              <div><dt>Gastos del Excel asignados a ambos canales</dt><dd>−$8.952.031</dd></div>
+              <div><dt>Margen estimado de Hoko y Logi</dt><dd data-history-value="subtotal">$49.916.492</dd></div>
+              <div><dt>Resultado informado de WhatsApp y distribución</dt><dd data-history-value="whatsappDistribution">$57.619.066</dd></div>
+              <div><dt>Margen total consolidado</dt><dd data-history-value="total">$107.535.558</dd></div>
+            </dl>
+            <p class="fine">Se estimaron 349 pares de Hoko y un par por cada uno de los 1.086 pedidos entregados de Logi. Los fletes de Logi de julio a septiembre se estimaron según el promedio histórico y las guías finalizadas.</p>
+            <p class="fine">Los gastos de venta en línea se prorratearon entre Hoko, Logi y la página directa. Quedan pendientes de conciliar los pagos de tarjetas, los gastos compartidos sin asignación y los impuestos. Noviembre se muestra antes de la pauta y otros gastos de ese mes.</p>
+          </div>
+        </section>
+        <section class="history-coverage" aria-labelledby="history-coverage-title">
+          <h2 id="history-coverage-title">WhatsApp y distribución.</h2>
+          <div class="history-coverage-grid">
+            <div>
+              <h3>Resultado conjunto</h3>
+              <p>Los importes mensuales informados reúnen ambos canales. Se agregan en una sola columna al margen de Hoko y Logi.</p>
+            </div>
+            <div>
+              <h3>Cobros mayoristas</h3>
+              <p>El Excel de bodega registra <strong>$143.490.700</strong> en entradas etiquetadas como clientes y cobros mayoristas entre mayo y octubre de 2026. Esas entradas son una referencia de caja. El consolidado usa el resultado mensual informado.</p>
+            </div>
+          </div>
+        </section>
+        <a class="history-next" href="#propuesta">Ver propuesta de inversión <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div id="propuesta" data-proposal-panel>
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">MANUELA LÓPEZ / CAPITAL PARA CRECER</p>
@@ -132,6 +219,7 @@
       <details><summary>Egresos pendientes y límites de lo que se demuestra <span aria-hidden="true">+</span></summary><div><p>Los márgenes no son utilidad neta. No se aportaron gastos fijos, tratamiento de IVA y otros impuestos, comisiones de pasarela o recaudo, cartera, deudas previas ni estados financieros. Estos conceptos pueden reducir la caja disponible. Los campos de egresos y flete extra empiezan en $0 exclusivamente porque no se entregaron esos datos.</p><p>Los escenarios representan metas y capacidad proyectada bajo supuestos, no ventas existentes ni garantía de rendimiento. La solvencia histórica debe respaldarse con documentos. El precio objetivo de $149.900 proviene del encargo y no representa una modificación del catálogo de la tienda.</p></div></details>
       <div class="sources"><span class="label">FUENTES Y PREPARACIÓN</span><p>Datos comerciales y condiciones: suministrados por Samuel Acuña para esta propuesta. Identidad visual y fotografías: <a href="https://zapateriamanuelalopez.com/" target="_blank" rel="noopener">zapateriamanuelalopez.com</a>, consultada el 6 de noviembre de 2026. Propuesta preparada por Samuel Acuña.</p><a href="escenarios.csv" download class="text-link">DESCARGAR LOS ESCENARIOS EN CSV ↗</a></div>
     </section>
+    </div>
   </main>
   <footer><div class="footer-brand">Manuela<br>López.</div><div><p class="eyebrow">EL SIGUIENTE PASO SE CONSTRUYE CON NÚMEROS.</p><p>$200 millones · 6 meses · Pauta, producción e innovación.</p><p class="fine">Propuesta de préstamo privado entre sociedades de inversores.<br>Condiciones propuestas, sujetas a formalización entre las partes.</p><a href="#inicio">VOLVER AL INICIO ↑</a></div><div class="footer-bottom"><span>MANUELA LÓPEZ / PROPUESTA DE FINANCIACIÓN</span><span>PREPARADA POR SAMUEL ACUÑA · NOVIEMBRE 2026</span></div></footer>
 </body>
